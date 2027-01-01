@@ -1,0 +1,19 @@
+{
+  "schema": "RWP-COMPILED-SURFACE/1",
+  "role": "ProductLocked",
+  "entries": [
+    { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.RwpApplication" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.EditStyleCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.ImportDocxCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.ManageFramesCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.ManageLinksCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.PlaceManagedFrameCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.RenderLinkedDocxCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.RefreshAllChangedCommand" },
+    { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.RefreshSelectedCommand" }
+  ],
+  "forbiddenInterfaceKinds": [
+    "Autodesk.Revit.DB.IExternalDBApplication",
+    "Autodesk.Revit.UI.IExternalCommandAvailability"
+  ]
+}

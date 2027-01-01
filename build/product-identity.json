@@ -1,0 +1,8 @@
+{
+  "schema": "RWP-PRODUCT-IDENTITY/1",
+  "addinId": "6D3BB86F-00A0-442C-9B65-D5BFAB0BFAE1",
+  "revitYear": "2024",
+  "revitDefaultInstallDir": "C:\\Program Files\\Autodesk\\Revit 2024",
+  "productInstallRoot": "%LOCALAPPDATA%\\RWP\\RevitWordImporter",
+  "productVersion": "1.6.0"
+}

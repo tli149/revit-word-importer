@@ -1,0 +1,171 @@
+{
+  "schema": "RWP-BUILD-PROFILES/1",
+  "profiles": {
+    "ProductLocked": {
+      "role": "ProductLocked",
+      "sourceSet": "Product.sources.json",
+      "symbols": [],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "Product.entrypoints.json"
+    },
+    "Phase1Qa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.ordinary"
+    },
+    "Phase2Qa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.ordinary"
+    },
+    "Phase3Qa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.ordinary"
+    },
+    "Phase4Qa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.ordinary"
+    },
+    "Phase5Qa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.ordinary"
+    },
+    "FinalQa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.ordinary"
+    },
+    "PairQa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS", "RWP_WORKSHARING_PAIR_QA"],
+      "mode": "WORKSHARING PAIR QA",
+      "pairQaMutationsEnabled": true,
+      "transactionOutcomeEvidenceEnabled": true,
+      "productEvidenceCapabilityEnabled": false,
+      "surface": "QA.ordinary"
+    },
+    "Cr001Qa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS", "RWP_CR001_QA"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.cr001"
+    },
+    "Cr001SpikeQa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS", "RWP_CR001_SPIKE"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.cr001Spike"
+    },
+    "B04ProbeQa": {
+      "role": "QA",
+      "sourceSet": "Qa.sources.json",
+      "symbols": ["RWP_QA_TEST_HOOKS", "RWP_B04_PROBE"],
+      "mode": "PRODUCTION",
+      "pairQaMutationsEnabled": false,
+      "transactionOutcomeEvidenceEnabled": false,
+      "productEvidenceCapabilityEnabled": true,
+      "surface": "QA.b04"
+    }
+  },
+  "surfaces": {
+    "QA.ordinary": [
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.RwpApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.V11FinalQaApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.V11Phase1QaApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.V11Phase2QaApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.V11Phase3QaApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.V11Phase4QaApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.V11Phase5QaApplication" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.WorksharingPairQaApplication" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.EditStyleCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.ImportDocxCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.LayoutBenchmarkCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.ManageFramesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.ManageLinksCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.PlaceManagedFrameCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.PlaceFilledRegionFrameProbeCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.PlaceManagedFrameProbeCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.RenderLinkedDocxCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.TextNoteOnSheetProbeCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11FinalAcceptanceCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase1ValidationCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase2CaptureBaselineCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase2ChangingSourceGuardCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase2FinalizeIsolationCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase2VerifyIsolationCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase3FinalizeCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase3RunStateFixturesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase4EvidenceFailureFixtureCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase4FinalizeCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase4InvalidationFixturesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.RefreshAllChangedCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.RefreshSelectedCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase4RunPlannerFixturesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase4SourceFailureFixturesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase5FinalizeCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase5PreDeleteFixturesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.V11Phase5ShellSafetyFixturesCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.WorksharingPreflightCommand" }
+    ],
+    "QA.cr001": [
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.Cr001E2FixtureCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.Cr001IsolationFixtureCommand" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.Cr001QaApplication" }
+    ],
+    "QA.cr001Spike": [
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.Cr001SpikePlaceCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.Cr001SpikeControlCommand" },
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.Cr001SpikeProbeCommand" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.Cr001SpikeQaApplication" }
+    ],
+    "QA.b04": [
+      { "kind": "IExternalCommand", "type": "RevitWordImporter.Revit.B04ProbeCommand" },
+      { "kind": "IExternalApplication", "type": "RevitWordImporter.Revit.B04ProbeQaApplication" }
+    ]
+  }
+}

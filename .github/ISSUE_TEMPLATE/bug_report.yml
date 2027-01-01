@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a problem with Word Importer.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't upload client or project files. This includes `.rvt` and `.docx` files, screenshots of project content, folder paths, and user names.
+  - type: input
+    id: version
+    attributes:
+      label: Word Importer version
+      placeholder: 1.6.0
+    validations:
+      required: true
+  - type: input
+    id: revit
+    attributes:
+      label: Revit build
+      description: In Revit, open Help > About Autodesk Revit 2024.
+      placeholder: 24.3.50.51
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Type of model
+      options:
+        - Not workshared
+        - My own local copy of a central model
+        - Central model opened directly
+        - Detached model
+        - Revit Server or cloud model
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: List the steps, using a small made-up Word file if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the exact words of any message. Remove folder paths and names first.
+    validations:
+      required: true

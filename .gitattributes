@@ -1,0 +1,17 @@
+# Keep repository text deterministic across Windows tools and coding agents.
+* text=auto eol=lf
+
+# Command Prompt launchers are the only scripts that require Windows line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Revit, Office, build, archive, and image assets are binary.
+*.dll binary
+*.docx binary
+*.jpg binary
+*.jpeg binary
+*.pdb binary
+*.png binary
+*.rfa binary
+*.rvt binary
+*.zip binary

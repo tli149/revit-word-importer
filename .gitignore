@@ -1,0 +1,28 @@
+# Build and test output
+/.tmp/
+/deployment/generated/
+**/bin/
+**/obj/
+*.dll
+*.pdb
+*.zip
+
+# Local tools and settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+
+# Models and their backups. The text frame family in tests/ is part of the product.
+*.rvt
+*.0???.rfa
+
+# Credentials must never be committed
+.env
+.env.*
+*.pem
+*.key
+*.pfx

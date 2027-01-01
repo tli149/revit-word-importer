@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A9F044F2-89B1-42E5-ABBD-1EEA42BE3E66}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RevitWordImporter</RootNamespace>
+    <AssemblyName>RevitWordImporter</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>5</LangVersion>
+    <Deterministic>true</Deterministic>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <Revit2024InstallDir Condition=" '$(Revit2024InstallDir)' == '' ">C:\Program Files\Autodesk\Revit 2024</Revit2024InstallDir>
+    <BuildProfile Condition=" '$(BuildProfile)' == '' ">ProductLocked</BuildProfile>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <RwpProductSourcesManifest>$(MSBuildThisFileDirectory)..\..\build\source-sets\Product.sources.json</RwpProductSourcesManifest>
+    <RwpProductMsBuildHelper>$(MSBuildThisFileDirectory)..\..\tools\Invoke-ProductMsBuildBuild.ps1</RwpProductMsBuildHelper>
+    <RwpPowerShellPath Condition=" '$(RwpPowerShellPath)' == '' ">$(SystemRoot)\System32\WindowsPowerShell\v1.0\powershell.exe</RwpPowerShellPath>
+    <RwpMsBuildRunId Condition=" '$(RwpMsBuildRunId)' == '' ">$([System.Guid]::NewGuid())</RwpMsBuildRunId>
+    <RwpMsBuildRunRoot Condition=" '$(RwpMsBuildRunRoot)' == '' ">$(MSBuildThisFileDirectory)..\..\.tmp\RWP-MSBuild-$(RwpMsBuildRunId)</RwpMsBuildRunRoot>
+    <IntermediateOutputPath Condition=" '$(IntermediateOutputPath)' == '' ">$(RwpMsBuildRunRoot)\obj\</IntermediateOutputPath>
+    <RwpProductMsBuildCompileInputs>$(IntermediateOutputPath)Rwp.Product.compile.inputs.txt</RwpProductMsBuildCompileInputs>
+    <RwpProductMsBuildOutputDirectory Condition=" '$(RwpProductMsBuildOutputDirectory)' == '' ">$(RwpMsBuildRunRoot)\candidate</RwpProductMsBuildOutputDirectory>
+    <TargetFileName>RevitWordImporter.dll</TargetFileName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Core\EvidenceJson.cs" />
+    <Compile Include="Core\EvidenceOutcomePolicy.cs" />
+    <Compile Include="Core\LinkFreshnessPolicies.cs" />
+    <Compile Include="Core\LinkModelPolicies.cs" />
+    <Compile Include="Core\LinkRefreshPlanner.cs" />
+    <Compile Include="Docx\DocxImportService.cs" />
+    <Compile Include="Docx\DocxModels.cs" />
+    <Compile Include="Docx\DocxStructureReader.cs" />
+    <Compile Include="Docx\ListLabelLayoutPolicy.cs" />
+    <Compile Include="Docx\ListMarkerFormatter.cs" />
+    <Compile Include="Docx\StableDocxSnapshotService.cs" />
+    <Compile Include="Revit\EditStyleCommand.cs" />
+    <Compile Include="Revit\FrameAssetSelectionService.cs" />
+    <Compile Include="Revit\FrameAssignmentService.cs" />
+    <Compile Include="Revit\FrameContract.cs" />
+    <Compile Include="Revit\FrameFamilyFactory.cs" />
+    <Compile Include="Revit\FrameLinkMetadata.cs" />
+    <Compile Include="Revit\FrameMetadata.cs" />
+    <Compile Include="Revit\FrameReflowUpdater.cs" />
+    <Compile Include="Revit\FrameSuccessfulGeometryRepository.cs" />
+    <Compile Include="Revit\GeneratedTextNoteMetadata.cs" />
+    <Compile Include="Revit\ImportDocxCommand.cs" />
+    <Compile Include="Revit\LayoutInputFingerprintService.cs" />
+    <Compile Include="Revit\LayoutUnits.cs" />
+    <Compile Include="Revit\LinkLifecycleService.cs" />
+    <Compile Include="Revit\LinkRenderCore.cs" />
+    <Compile Include="Revit\LinkRenderCore.Baseline.cs" />
+    <Compile Include="Revit\LinkRenderStateRepository.cs" />
+    <Compile Include="Revit\LinkSelectionService.cs" />
+    <Compile Include="Revit\LinkStateSnapshotService.cs" />
+    <Compile Include="Revit\LinkStateText.cs" />
+    <Compile Include="Revit\ManagedFrameRecord.cs" />
+    <Compile Include="Revit\ManagedFrameRepository.cs" />
+    <Compile Include="Revit\ManageFramesCommand.cs" />
+    <Compile Include="Revit\ManageLinksCatalogService.cs" />
+    <Compile Include="Revit\ManageLinksCommand.cs" />
+    <Compile Include="Revit\NativeLayoutRenderer.cs" />
+    <Compile Include="Revit\OperationEvidenceJournal.cs" />
+    <Compile Include="Revit\OperationEvidenceReceiptRepository.cs" />
+    <Compile Include="Revit\OperationEvidenceSession.cs" />
+    <Compile Include="Revit\Phase1ArtifactWriter.cs" />
+    <Compile Include="Revit\RefreshCommands.cs" />
+    <Compile Include="Revit\ChainedRenderFailurePreprocessor.cs" />
+    <Compile Include="Revit\PlaceManagedFrameCommand.cs" />
+    <Compile Include="Revit\PlacementOutcome.cs" />
+    <Compile Include="Revit\ProductDialog.cs" />
+    <Compile Include="Revit\RenderLinkedDocxCommand.cs" />
+    <Compile Include="Revit\RwpApplication.cs" />
+    <Compile Include="Revit\RwpFontAvailability.cs" />
+    <Compile Include="Revit\RwpStyleDialog.cs" />
+    <Compile Include="Revit\RwpStylePreset.cs" />
+    <Compile Include="Revit\RwpStyleRepository.cs" />
+    <Compile Include="Revit\TransactionCommit.cs" />
+    <Compile Include="Revit\WorksharingBuildInfo.cs" />
+    <Compile Include="Revit\WorksharingSafetyGate.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="RevitAPI">
+      <HintPath>$(Revit2024InstallDir)\RevitAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(Revit2024InstallDir)\RevitAPIUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="ValidateRevit2024References">
+    <Error Condition="!Exists('$(Revit2024InstallDir)\RevitAPI.dll')" Text="Revit 2024 API was not found at '$(Revit2024InstallDir)'. Set /p:Revit2024InstallDir to the Revit 2024 installation directory." />
+  </Target>
+  <!--
+    The project file is an IDE mirror of the Product.sources.json allowlist.  The
+    evaluated Compile items are written and checked before every delegated build.
+    Build/Rebuild then call the same ProductLocked Build-Phase0/csc/surface path;
+    Microsoft.CSharp.targets is not a second compiler authority for this project.
+  -->
+  <Target Name="WriteRwpProductCompileInputs" BeforeTargets="ValidateRwpProductCompile">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(RwpProductMsBuildCompileInputs)" Lines="@(Compile-&gt;'%(FullPath)')" Overwrite="true" Encoding="UTF-8" />
+  </Target>
+  <Target Name="ValidateRwpProductCompile" DependsOnTargets="ValidateRevit2024References">
+    <Error Condition=" '$(BuildProfile)' != 'ProductLocked' " Text="RevitWordImporter.csproj accepts only ProductLocked. QA profiles must use an explicit QA builder." />
+    <Error Condition=" !Exists('$(RwpProductSourcesManifest)') " Text="Authoritative Product source manifest was not found at '$(RwpProductSourcesManifest)'." />
+    <Error Condition=" !Exists('$(RwpProductMsBuildHelper)') " Text="MSBuild Product delegation helper was not found at '$(RwpProductMsBuildHelper)'." />
+  </Target>
+  <Target Name="RwpProductMsBuildBuild" DependsOnTargets="WriteRwpProductCompileInputs;ValidateRwpProductCompile">
+    <MakeDir Directories="$(RwpProductMsBuildOutputDirectory)" />
+    <Exec Condition=" '$(DefineConstants)' == '' " Command="&quot;$(RwpPowerShellPath)&quot; -NoProfile -ExecutionPolicy Bypass -File &quot;$(RwpProductMsBuildHelper)&quot; -CompileInputsPath &quot;$(RwpProductMsBuildCompileInputs)&quot; -OutputDirectory &quot;$(RwpProductMsBuildOutputDirectory)&quot; -OutputFileName &quot;$(TargetFileName)&quot; -Revit2024InstallDir &quot;$(Revit2024InstallDir)&quot; -Configuration &quot;$(Configuration)&quot; -BuildProfile &quot;$(BuildProfile)&quot;" />
+    <Exec Condition=" '$(DefineConstants)' != '' " Command="&quot;$(RwpPowerShellPath)&quot; -NoProfile -ExecutionPolicy Bypass -File &quot;$(RwpProductMsBuildHelper)&quot; -CompileInputsPath &quot;$(RwpProductMsBuildCompileInputs)&quot; -OutputDirectory &quot;$(RwpProductMsBuildOutputDirectory)&quot; -OutputFileName &quot;$(TargetFileName)&quot; -Revit2024InstallDir &quot;$(Revit2024InstallDir)&quot; -Configuration &quot;$(Configuration)&quot; -BuildProfile &quot;$(BuildProfile)&quot; -DefineConstants &quot;$(DefineConstants)&quot;" />
+    <Message Importance="High" Text="ProductLocked MSBuild candidate: $(RwpProductMsBuildOutputDirectory)\$(TargetFileName)" />
+  </Target>
+  <Target Name="Build" DependsOnTargets="RwpProductMsBuildBuild" />
+  <Target Name="Rebuild" DependsOnTargets="RwpProductMsBuildBuild" />
+  <Target Name="Compile">
+    <Error Text="The standard MSBuild Compile target is disabled for RWP ProductLocked; use the checked Build or Rebuild target." />
+  </Target>
+  <Target Name="CoreCompile">
+    <Error Text="The standard MSBuild CoreCompile target is disabled for RWP ProductLocked; use the checked Build or Rebuild target." />
+  </Target>
+</Project>
