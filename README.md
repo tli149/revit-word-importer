@@ -1,130 +1,150 @@
 # Word Importer for Revit 2024
 
-Word Importer puts the text of a Word file on a Revit sheet and keeps the two
-linked. Write your general notes or specifications in Word, place them on a
-sheet as native Revit text, and update the sheet when the Word file changes.
+Write your general notes in Word. Put them on a Revit sheet. When the Word file
+changes, update the sheet with one click.
 
-<img src="images/general-notes-on-sheet.png" width="440" alt="Part of a Revit sheet: a text frame filled with general notes from a Word file. The numbered and lettered lists, bold, italic, and underlined words are kept.">
+> **This is a pilot (1.6.0).** It's a personal project with no guaranteed
+> support. Keep backups, and try it on a copy of your model first.
 
-> **Status: Pilot (1.6.0).** Works with **Autodesk Revit 2024 only**. This is a
-> personal project maintained in spare time, with no guaranteed support. Try it
-> on a copy of your model first, keep backups, and check the sheets before you
-> save, synchronize, or issue them.
+## What it looks like
 
-## What it does
+**Your Word file**
 
-- **Link a Word file to a sheet.** Choose a `.docx` file. Word Importer only
-  reads it and never changes it.
-- **Place text frames.** The text fills the frame. If it doesn't fit, place
-  another frame and the text continues there. If some text still doesn't fit, a
-  note under the last frame says how many paragraphs are left out.
-- **Update with one click.** Edit and save the Word file, then update one file
-  or every changed file on the sheet.
-- **Keep numbering and emphasis.** Numbered, lettered, and bulleted lists keep
-  their labels and levels; you set the indent for each level in Revit. Bold,
-  italic, and underline come from Word.
-- **Choose the text style in Revit.** Font, size, and spacing are set for each
-  linked file, starting from one of your project's text types.
-- **See every link in one list.** `Manage Links` shows each file, its status,
-  and its frames.
+<img src="images/general-notes-in-word.png" width="640" alt="General notes in a Word file, with numbered and lettered lists and some bold, italic, and underlined words.">
 
-The result is ordinary Revit text, so you can print it and export it like any
-other text on a sheet.
+**The same notes on a Revit sheet**
 
-### What it doesn't do
+<img src="images/general-notes-on-sheet.png" width="640" alt="The same notes as Revit text in Arial. The numbers, letters, bold, italic, and underline are the same as in Word.">
 
-- Tables are left out, along with all the text in them.
-- Pictures, headers, footers, and footnotes don't appear on the sheet.
-- Text in content controls (including an automatic table of contents) and text
-  boxes isn't supported. It can be missing or come out wrong.
-- Word Importer doesn't tell you on the sheet what it left out. The note about
-  text that doesn't fit counts only the paragraphs it read. Compare the sheet
-  with the Word file before you issue it.
-- Font, text size, and color from Word aren't used. Unusual number formats can
-  change to plain numbers.
-- `.doc` files can't be linked. Save them as `.docx` first.
-- Changes you make to the text in Revit don't go back to Word. They are
-  replaced the next time the text is redrawn.
+**The whole sheet**
 
-## Models you can use it in
+<img src="images/whole-sheet.png" width="640" alt="An A1 Revit sheet with a title block. The notes are at the top left, with no frame around them and no view title below.">
 
-| Model | What you can do |
-|---|---|
-| Not workshared | Everything |
-| Your own local copy of a central model on a shared folder | Link, place, update, rebuild, and change the text style. Some `Manage Links` actions aren't available, and text doesn't follow a frame when you resize it. |
-| The central model opened directly, or a detached model that keeps its worksets | View links and frames only |
-| Revit Server or cloud models | View links and frames only |
+Here, the text frame and the view title are hidden.
+[See how to hide them](#show-only-the-text).
 
-Read [Workshared models](deployment/RWP_V1_1_USER_GUIDE.md#workshared-models)
-before your team starts.
+## What you can do
 
-**Not tested yet:** two people working in the same model at the same time over a
-shared folder. Workshared models were tested on two computers, but the model was
-carried between them on a USB drive. Start with a copy of your central model.
+- **Keep your lists.** Numbers, letters, bullets, and levels come from Word.
+- **Keep your emphasis.** Bold, italic, and underline come from Word too.
+- **Use your own text style.** Choose the font, size, and spacing in Revit.
+- **Split long text.** Text that doesn't fit continues in the next frame.
+- **See every link in one list.** `Manage Links` shows which files need an update.
+
+Word Importer never changes your Word file.
+
+## Check that it fits your work
+
+- You need **Revit 2024** and a **`.docx`** file.
+- Tables, pictures, headers, footers, and footnotes are left out.
+- Text in text boxes and content controls can be missing or come out wrong. An
+  automatic table of contents is a content control.
+- You won't see a warning about what was left out. **Compare the sheet with the
+  Word file before you issue it.**
+- Edit the text in Word, not in Revit. Changes you make in Revit are replaced.
+
+Does your team share a central model? Read [Workshared models](#workshared-models)
+first.
 
 ## Install
 
-1. Go to [Releases](../../releases) and download `RWP-v1.6.0-Revit2024.zip` from
-   **Assets**. The green **Code** button gives you the source code, not the
-   add-in.
+1. Open [Releases](../../releases). Under **Assets**, download
+   `RWP-v1.6.0-Revit2024.zip`.
 2. Close Revit.
-3. Extract the whole ZIP to a normal folder on your computer.
-4. Open PowerShell in the extracted `RWP-v1.6.0-Revit2024` folder and run:
+3. Extract the whole ZIP to a folder on your computer.
+4. In the extracted folder, open PowerShell and run:
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-RWP-v1.1.ps1
    ```
 
-5. Start Revit 2024. Word Importer isn't digitally signed, so Revit asks before
-   it loads it. Check that the name is `Word Importer`, then choose
-   `Always Load` or `Load Once`.
-6. Open the `Word Importer` tab.
+5. Start Revit. It asks about an add-in that isn't digitally signed. Check that
+   the name is `Word Importer`, then choose `Always Load` or `Load Once`.
 
-You don't need administrator rights. The installer copies files only to your own
-user folders. File names still say `v1.1`; that is the name of the product line,
-not the version you installed.
+You now have a `Word Importer` tab. You don't need administrator rights.
 
-To check the download, compare its SHA-256 with `SHA256SUMS.txt` in the same
-release:
+Some file names say `v1.1`. That's the product line, not the version.
+
+<details>
+<summary>Check your download</summary>
+
+Run this, then compare the result with `SHA256SUMS.txt` in the same release:
 
 ```powershell
 Get-FileHash .\RWP-v1.6.0-Revit2024.zip -Algorithm SHA256
 ```
 
-For other Revit folders, upgrading, and uninstalling, see the
+</details>
+
+To upgrade or uninstall, see the
 [installation guide](deployment/RWP_V1_1_INSTALL_README.md).
 
-## Start using it
+## Put your first Word file on a sheet
 
 1. Open a sheet.
-2. Click `Link Word File` and choose a `.docx` file.
-3. Click `Place Text Frame`. The frame is placed and filled with the text.
-4. Edit and save the Word file.
-5. Click `Update Changed on Sheet`.
+2. Click `Link Word File` and choose your file.
+3. Click `Place Text Frame`, then click where the top-left corner should go.
 
-The [user guide](deployment/RWP_V1_1_USER_GUIDE.md) covers every button.
+Your notes appear in a text frame, like this:
+
+<img src="images/text-frame.png" width="320" alt="A text frame on a sheet. The notes wrap to the width of the frame, and the view title is below it.">
+
+**When the Word file changes,** save it and click `Update Changed on Sheet`.
+
+**To resize the frame,** open the drafting view named after your Word file. Then
+select the frame and drag its handles.
+
+### Show only the text
+
+To hide the frame:
+
+1. Open the drafting view named after your Word file.
+2. Right-click the frame and choose `Hide in View > Elements`.
+
+To hide the view title:
+
+1. On the sheet, select the view.
+2. In Properties, change its type to `No Title`. If your project doesn't have
+   that type, duplicate one and set `Show Title` to `No`.
+
+You can still update the text after this. The
+[user guide](deployment/RWP_V1_1_USER_GUIDE.md) covers every button.
+
+## Workshared models
+
+| Where you work | What you can do |
+|---|---|
+| Your own local copy of a central model on a shared folder | Link, place, and update. Some `Manage Links` actions are off. After you resize a frame, click `Update Word Text`. |
+| The central model itself | View only |
+| Revit Server or a cloud model | View only |
+
+**Not tested yet:** two people working at the same time over a shared folder. We
+tested on two computers, but carried the model between them on a USB drive.
+
+Before your team starts, read
+[Workshared models](deployment/RWP_V1_1_USER_GUIDE.md#workshared-models) in the
+user guide.
 
 ## Known issues
 
-- **Text can stay borrowed after you close without saving.** In a workshared
-  model, if you use `Rebuild Word Text` and then close without saving, the old
-  text can stay borrowed under your name in the central model, even if you
-  choose to relinquish it. Others may then be unable to update that text. This
-  was seen once in testing, and the cause isn't known yet. After you rebuild
-  text, synchronize and relinquish before you close the model.
-- See [Known limitations](deployment/RWP_V1_1_USER_GUIDE.md#known-limitations)
-  in the user guide for the rest.
+- **Spaces can disappear in a PDF.** When you export a sheet to PDF from Revit,
+  the space before bold, italic, or underlined words can be missing. The sheet
+  in Revit looks right. Check the PDF before you issue it. So far, we've checked
+  this on one computer.
+- **Text can stay borrowed in a workshared model.** This can happen if you use
+  `Rebuild Word Text` and close without saving, even if you choose to
+  relinquish. Others may then be unable to update that text. After you rebuild,
+  synchronize and relinquish before you close. We've seen this once and don't
+  know the cause yet.
 
-## Feedback
+The user guide lists [more limitations](deployment/RWP_V1_1_USER_GUIDE.md#known-limitations).
 
-- **Bugs and ideas:** [open an issue](../../issues). Please don't attach client
-  or project files. Describe the problem with a small made-up example instead.
-- **Security problems:** report them privately. See [SECURITY.md](SECURITY.md).
-- **Code changes:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+## Get help or take part
 
-## Build from source
-
-[CONTRIBUTING.md](CONTRIBUTING.md) lists what you need and the commands to run.
+- **Found a bug or have an idea?** [Open an issue](../../issues). Use a small
+  made-up example, not client or project files.
+- **Found a security problem?** Report it privately. See [SECURITY.md](SECURITY.md).
+- **Want to build it or change the code?** See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License and trademarks
 

@@ -18,6 +18,11 @@ If you upgrade from 1.5.1, your links, frames, and text styles stay as they are.
 If you upgrade from 1.4.0 or earlier, see
 [Update and rebuild](deployment/RWP_V1_1_USER_GUIDE.md#update-and-rebuild).
 
-Known issue: in a workshared model, closing without saving after
-`Rebuild Word Text` can leave the old text borrowed under your name. See
-[Known issues](README.md#known-issues).
+Known issues:
+
+- When you export a sheet to PDF from Revit, the space before bold, italic, or
+  underlined words can be missing.
+- In a workshared model, closing without saving after `Rebuild Word Text` can
+  leave the old text borrowed under your name.
+
+Read [Known issues](README.md#known-issues) for what to do.
